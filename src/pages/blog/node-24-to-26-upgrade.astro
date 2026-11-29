@@ -1,0 +1,85 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const title = 'Upgrading Node.js 24 to 26 LTS: What Changes and What to Check';
+const description =
+  'Node.js 26 is the Active LTS line and Node.js 24 is in maintenance. What breaks between 24 and 26: removed APIs, Corepack no longer bundled, localStorage, native module ABI 147, module.register. With searches and dates.';
+const path = '/blog/node-24-to-26-upgrade/';
+const sources = [
+  { title: 'Node.js release schedule (nodejs/Release)', url: 'https://github.com/nodejs/Release#release-schedule' },
+  { title: 'Node.js 25.0.0 changelog', url: 'https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V25.md#25.0.0' },
+  { title: 'Node.js 26.0.0 changelog', url: 'https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V26.md#26.0.0' },
+  { title: 'Node.js 26 deprecations', url: 'https://nodejs.org/docs/latest-v26.x/api/deprecations.html' },
+  { title: 'Node.js 24.5.0 changelog (OpenSSL 3.5)', url: 'https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md#24.5.0' },
+  { title: 'Node.js 26 globals: localStorage', url: 'https://nodejs.org/docs/latest-v26.x/api/globals.html#localstorage' },
+  { title: 'Node.js distribution policy (Corepack history)', url: 'https://github.com/nodejs/node/blob/main/doc/contributing/distribution.md' },
+  { title: 'Node.js ABI version registry', url: 'https://github.com/nodejs/node/blob/main/doc/abi_version_registry.json' },
+  { title: 'Vercel: Supported Node.js versions', url: 'https://vercel.com/docs/functions/runtimes/node-js/node-js-versions' },
+];
+---
+
+<GuideLayout {title} {description} canonicalPath={path} published="2026-11-29" modified="2026-11-29" {sources}>
+  <Fragment slot="toc">
+    <a class="block hover:text-violet-200" href="#when">When to move</a>
+    <a class="block hover:text-violet-200" href="#removed">Removed in 25 and 26</a>
+    <a class="block hover:text-violet-200" href="#corepack">Corepack</a>
+    <a class="block hover:text-violet-200" href="#globals">localStorage and other globals</a>
+    <a class="block hover:text-violet-200" href="#native">Native modules</a>
+    <a class="block hover:text-violet-200" href="#loaders">Loaders and flags</a>
+    <a class="block hover:text-violet-200" href="#unchanged">What doesn't change from 24</a>
+    <a class="block hover:text-violet-200" href="#checklist">Checklist</a>
+  </Fragment>
+
+  <p>If you already run Node.js 24, the move to 26 is shorter than the jump from 22, but it is not a version bump. It crosses two majors (25 and 26), and a few of the changes fail at install, start-up or load time rather than in a unit test. This note lists them, from the official changelogs and the Node.js 26 deprecation list.</p>
+
+  <h2 id="when">When to move</h2>
+  <p>Node.js 26 became the Active LTS line on October 28, 2026 and is supported until April 30, 2029. Node.js 24 moved to maintenance on October 20, 2026 and reaches end of life on April 30, 2028. Staying on 24 is still supported; the reason to move is the extra year and getting off a line that now receives fixes only.</p>
+  <p>Hosting defaults have already moved. Vercel lists 26.x as the default for new projects, so a new project and an old one in the same team can run different majors without anyone choosing to.</p>
+
+  <h2 id="removed">Removed in 25 and 26</h2>
+  <p>These were already deprecated on 24. Run your tests on 24 with <code>NODE_OPTIONS=--throw-deprecation</code> to find many of them before you switch.</p>
+  <ul>
+    <li><strong>25:</strong> <code>SlowBuffer</code> (use <code>Buffer.allocUnsafeSlow</code>), <code>fs.F_OK</code> and the other access constants on <code>fs</code> (use <code>fs.constants</code>), <code>fs.rmdir(path, &#123; recursive: true &#125;)</code> (use <code>fs.rm</code>), <code>assert.CallTracker</code>, <code>process.on('multipleResolves')</code>, <code>ChildProcess._channel</code>, and closing an <code>fs.FileHandle</code> by garbage collection, which now throws.</li>
+    <li><strong>26:</strong> <code>ServerResponse.prototype.writeHeader()</code> (use <code>writeHead()</code>), the <code>_stream_*</code> internal modules (use <code>node:stream</code>), and short GCM authentication tags without an explicit <code>authTagLength</code>.</li>
+  </ul>
+  <pre><code>rg -n 'SlowBuffer|fs\.[FRWX]_OK\b|CallTracker|multipleResolves|\._channel\b'
+rg -n 'rmdir(Sync)?\([^)]*recursive|\.writeHeader\(|_stream_(readable|writable|duplex|transform|passthrough|wrap)'
+rg -n 'setAuthTag\('   # then check authTagLength on the decipher</code></pre>
+
+  <h2 id="corepack">Corepack is no longer bundled</h2>
+  <p>Node.js stopped distributing Corepack in 25.0.0. If your Dockerfile or CI runs <code>corepack enable</code> to get pnpm or Yarn, that step now depends on something else installing Corepack first. This is the change most likely to break a pipeline that worked on 24 with no code change at all.</p>
+  <pre><code>rg -n 'corepack' -g 'Dockerfile*' -g '*.yml' -g '*.yaml'
+rg -n '"packageManager"' -g 'package.json'</code></pre>
+
+  <h2 id="globals">localStorage and other globals</h2>
+  <p>Web Storage is enabled by default from 25. On 25, reading <code>localStorage</code> without <code>--localstorage-file</code> returns an empty object; on 26 it throws a <code>DOMException</code>. Server-side code that checks for <code>localStorage</code> to decide whether it is running in a browser, a common pattern in libraries that render on both sides, now takes the wrong branch or throws. <code>--no-experimental-webstorage</code> turns the API off.</p>
+  <p>Also new by default in 26: the Temporal API. <code>fetch</code> runs on Undici 8.</p>
+
+  <h2 id="native">Native modules: ABI 137 to 147</h2>
+  <p>A native addon built against Node's internals loads only on the version it was built for. That number, <code>NODE_MODULE_VERSION</code>, is 137 on Node.js 24 and 147 on 26. Packages built only on Node-API keep working across both. Rebuild everything else in the image you deploy, on 26, and make sure each package publishes a binary for your platform or can compile one.</p>
+  <pre><code>node -e "const l = require('./package-lock.json'); for (const [k, v] of Object.entries(l.packages ?? &#123;&#125;)) if (v.hasInstallScript) console.log(k)"</code></pre>
+
+  <h2 id="loaders">Loaders and flags</h2>
+  <ul>
+    <li><strong><code>module.register()</code> is runtime-deprecated in 26.</strong> Use <code>module.registerHooks()</code>. TypeScript runners, mocking libraries and instrumentation often call it, so the warning may come from a tool, not your code. Update those tools first.</li>
+    <li><strong><code>--experimental-transform-types</code> was removed in 26.</strong> A script or <code>NODE_OPTIONS</code> that passes it no longer starts.</li>
+    <li><strong>New warnings in 25 and 26</strong> include <code>ecdh.setPublicKey()</code>, SHAKE digests without <code>outputLength</code>, and passing a <code>CryptoKey</code> to <code>node:crypto</code> functions.</li>
+  </ul>
+  <pre><code>rg -n 'module\.register\(|experimental-transform-types|setPublicKey\(|shake(128|256)'</code></pre>
+
+  <h2 id="unchanged">What doesn't change from 24</h2>
+  <p>The OpenSSL security level does not change if you are on 24.5.0 or later: Node.js 24 moved to OpenSSL 3.5 in 24.5.0 and already uses security level 2, which rejects RSA keys shorter than 2048 bits. If you are on an earlier 24.x release, test outbound TLS too. The full list from 22 is in <a href="/guides/node-22-to-26-breaking-changes/">Node.js 22 to 26: every breaking change</a>.</p>
+
+  <h2 id="checklist">Checklist</h2>
+  <ul>
+    <li>Change every version declaration together: version files, <code>engines</code>, Dockerfiles, CI and hosting settings. On Vercel and Heroku, <code>engines.node</code> picks the production version; see <a href="/blog/production-node-version-is-not-nvmrc/">why production doesn't run what .nvmrc says</a>.</li>
+    <li>Run the tests on 24 with <code>--throw-deprecation</code> and fix what fails.</li>
+    <li>Install Corepack explicitly if you use it.</li>
+    <li>Check server code for <code>localStorage</code> feature detection.</li>
+    <li>Update TypeScript runners and loaders, then rebuild native modules in the production image on 26.</li>
+    <li>Roll out gradually, with a way back.</li>
+  </ul>
+
+  <h2 id="neukee">Where Neukee fits</h2>
+  <p>The step that most often goes wrong is the first one: changing every place that picks a version. Neukee is an open-source scanner, planned for December 8, 2026, that reads a repository without running it and reports the Node.js versions that disagree across version files, <code>engines</code> and the rest, versions below your target, and versions past end of life, each linked to its official source. Rules for the code-level changes above are planned after launch. <a href="https://github.com/neukee/neukee">Follow it on GitHub</a>.</p>
+</GuideLayout>

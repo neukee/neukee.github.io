@@ -1,0 +1,60 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+
+const title = 'Why Production Doesn’t Run the Node.js Version in Your .nvmrc';
+const description =
+  'On Vercel, Heroku and DigitalOcean App Platform, package.json engines.node picks the Node.js version, not .nvmrc. How version sources drift apart, what each platform reads, and how to check before an upgrade.';
+const path = '/blog/production-node-version-is-not-nvmrc/';
+const sources = [
+  { title: 'Vercel: Supported Node.js versions', url: 'https://vercel.com/docs/functions/runtimes/node-js/node-js-versions' },
+  { title: 'Vercel changelog: Node.js 20 is being deprecated', url: 'https://vercel.com/changelog/node-js-20-is-being-deprecated' },
+  { title: 'Heroku Dev Center: Node.js Support', url: 'https://devcenter.heroku.com/articles/nodejs-support' },
+  { title: 'Heroku changelog: wide version ranges resolve to Active LTS', url: 'https://devcenter.heroku.com/changelog-items/3512' },
+  { title: 'DigitalOcean App Platform: Node.js buildpack', url: 'https://docs.digitalocean.com/products/app-platform/languages-frameworks/nodejs/' },
+  { title: 'npm docs: package.json engines', url: 'https://github.com/npm/cli/blob/latest/docs/lib/content/configuring-npm/package-json.md#engines' },
+  { title: 'Docker official images: node tags', url: 'https://github.com/docker-library/official-images/blob/master/library/node' },
+];
+---
+
+<GuideLayout {title} {description} canonicalPath={path} published="2026-11-29" modified="2026-11-29" {sources}>
+  <Fragment slot="toc">
+    <a class="block hover:text-violet-200" href="#two-kinds">Two kinds of declaration</a>
+    <a class="block hover:text-violet-200" href="#platforms">What each platform reads</a>
+    <a class="block hover:text-violet-200" href="#ranges">Wide ranges move by themselves</a>
+    <a class="block hover:text-violet-200" href="#docker">Floating Docker tags</a>
+    <a class="block hover:text-violet-200" href="#real">What real upgrades show</a>
+    <a class="block hover:text-violet-200" href="#check">How to check</a>
+  </Fragment>
+
+  <p>A team upgrades to Node.js 26. The <code>.nvmrc</code> says 26, every laptop runs 26, the tests pass. Production keeps running 24, or jumps to a version nobody tested. Nothing is broken in the code: the deploy platform was reading a different file all along.</p>
+
+  <h2 id="two-kinds">Two kinds of declaration</h2>
+  <p>A version file such as <code>.nvmrc</code> or <code>.node-version</code> is a pin: tools that read it, like nvm on a laptop, select that version. <code>engines.node</code> in <code>package.json</code> is a range of versions the project supports. npm treats it as advisory: its documentation says it only produces warnings unless <code>engine-strict</code> is set. That is where many teams stop, and it is the wrong conclusion for deployments.</p>
+
+  <h2 id="platforms">What each platform reads</h2>
+  <ul>
+    <li><strong>Vercel:</strong> the major version in <code>engines.node</code> overrides the version selected in Project Settings. Its own example: Project Settings at 24.x with <code>engines.node</code> set to <code>26.x</code> deploys the latest 26.x. Its Node.js 20 deprecation notice told users to upgrade by changing <code>engines</code>.</li>
+    <li><strong>Heroku:</strong> its documentation says to use the <code>engines</code> section of <code>package.json</code> to specify the Node.js version. Without it, Heroku uses its own default.</li>
+    <li><strong>DigitalOcean App Platform:</strong> the version also comes from <code>engines</code>, with 22.x used when none is specified.</li>
+  </ul>
+  <p>All three documentation pages point to <code>engines</code>, not to <code>.nvmrc</code>. So a repository can say 26 in <code>.nvmrc</code>, 24.x in <code>engines</code>, and run 24 in production, or say nothing in <code>engines</code> and run whatever the platform's default is that month.</p>
+
+  <h2 id="ranges">Wide ranges move by themselves</h2>
+  <p>A range with no upper bound, such as <code>&gt;=22</code>, lets the platform choose the newest major it supports. Heroku's changelog gives the example that <code>&gt;=22</code> would resolve to the newest release, and says its classic buildpack now limits such ranges to Active LTS and warns about them. On a platform that resolves to the newest matching major, production can change majors on a routine redeploy, without a commit. Use a bounded range such as <code>26.x</code>.</p>
+
+  <h2 id="docker">Floating Docker tags</h2>
+  <p>The same thing happens in containers. In Docker's official images, <code>node:lts</code> and <code>node:latest</code> now point to Node.js 26. A Dockerfile with <code>FROM node:lts</code> moved from 24 to 26 on its next rebuild after Node.js 26 became the Active LTS line on October 28, 2026, while <code>.nvmrc</code> and CI stayed where they were. Pin a major tag such as <code>node:26-alpine</code>.</p>
+
+  <h2 id="real">What real upgrades show</h2>
+  <p>In a sample of 17 public upgrade pull requests from autumn 2026 that we collected for testing, the most common Node.js problem was not code at all: it was version sources that disagreed. Typical cases were <code>.nvmrc</code> already on 24 while <code>engines</code> still said 22, one CI workflow hard-coding an older <code>node-version</code> while the others read <code>.nvmrc</code>, and no <code>engines</code> at all, so the platform default ran in production while CI tested something else.</p>
+
+  <h2 id="check">How to check</h2>
+  <pre><code>cat .nvmrc .node-version 2&gt;/dev/null
+rg -n '"node"\s*:' -g 'package.json'            # engines.node, in every package
+rg -n '^FROM\s+\S*node' -g 'Dockerfile*'        # base image tags
+rg -n 'node-version' .github/workflows          # CI</code></pre>
+  <p>Then check the hosting platform's setting for the project. Every one of these should name the same major. Where a platform reads <code>engines.node</code>, that line is your production version: change it in the same pull request as everything else.</p>
+
+  <h2 id="neukee">Where Neukee fits</h2>
+  <p>This is the check Neukee is built around. Its first version, planned for December 8, 2026, reads a repository without running it and reports, per package, Node.js declarations that disagree, versions below your upgrade target and versions past end of life, each finding pointing at the line and linking its official source. Run it before an upgrade and again in CI, so the next version bump changes every source at once. <a href="https://github.com/neukee/neukee">Neukee on GitHub</a>.</p>
+</GuideLayout>
