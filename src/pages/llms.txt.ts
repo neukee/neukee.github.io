@@ -15,6 +15,8 @@ const pages = [
   ['/guides/node-22-eol-migration-checklist/', 'Node.js 22 end-of-life checklist', 'Node.js 22 reaches end of life on April 30, 2027: official support dates for 22, 24 and 26, target choice, audit and rollout.'],
   ['/guides/verify-ai-agent-prs-in-ci/', 'Verifying AI agent and Dependabot pull requests in CI', 'Baseline-versus-candidate behavior checks and safe GitHub Actions settings for untrusted pull requests.'],
   ['/blog/', 'Field Notes', 'Short essays on upgrade evidence.'],
+  ['/blog/production-node-version-is-not-nvmrc/', 'Why production does not run the Node.js version in .nvmrc', 'Vercel, Heroku and DigitalOcean App Platform select Node.js from package.json engines.node; how version sources drift and how to check them.'],
+  ['/blog/node-24-to-26-upgrade/', 'Upgrading Node.js 24 to 26 LTS', 'What changes between Node.js 24 and 26: removed APIs, Corepack no longer bundled, localStorage, native module ABI 147, module.register, with dates and searches.'],
   ['/blog/runtime-drift-is-a-deployment-problem/', 'Runtime drift is a deployment problem', 'Why one service can run several Node.js versions across version files, CI, Docker images and hosting, and how to find them.'],
   ['/blog/lockfiles-are-evidence-not-guarantees/', 'A lockfile is evidence, not a guarantee', 'What npm and pnpm lockfiles tell you about native modules and platform risk before an upgrade, and what they cannot.'],
   ['/blog/behavioral-diffs-for-automated-prs/', 'Automated pull requests need behavioral evidence', 'Reviewing dependency-bot and AI-agent pull requests with isolated baseline-versus-candidate comparisons.'],

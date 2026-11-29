@@ -4,6 +4,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const description = 'Field notes from Neukee on safer runtime upgrades, CI trust boundaries, dependency bots, and engineering decisions that deserve evidence.';
 const posts = [
   {
+    href: '/blog/production-node-version-is-not-nvmrc/',
+    category: 'RUNTIME / DEPLOYMENT',
+    date: 'NOV 29, 2026',
+    title: 'Why production doesn’t run the Node.js version in your .nvmrc',
+    excerpt: 'Vercel, Heroku and DigitalOcean pick Node.js from engines.node. How version sources drift apart and how to check them.',
+  },
+  {
+    href: '/blog/node-24-to-26-upgrade/',
+    category: 'NODE.JS / UPGRADE',
+    date: 'NOV 29, 2026',
+    title: 'Upgrading Node.js 24 to 26 LTS: what changes',
+    excerpt: 'Removed APIs, Corepack no longer bundled, localStorage that throws, native ABI 147 and module.register, with a search for each.',
+  },
+  {
     href: '/blog/runtime-drift-is-a-deployment-problem/',
     category: 'RUNTIME / OPERATIONS',
     date: 'NOV 23, 2026',
