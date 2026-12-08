@@ -1,6 +1,6 @@
 # Neukee
 
-The Neukee website is a statically generated Astro site for the project, its security model, and Node.js / Next.js upgrade field guides.
+Repeatable, sourced, local-first evidence about what may break in a real upgrade and whether observed behavior changed
 
 ## Local development
 
