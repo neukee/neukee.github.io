@@ -1,0 +1,7 @@
+---
+import type { Status } from '../data/platform';
+interface Props { status: Status }
+const { status } = Astro.props;
+---
+
+<span class="status-pill" data-status={status}>{status}</span>

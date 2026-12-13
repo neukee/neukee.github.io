@@ -12,8 +12,9 @@ export default defineConfig({
   site: SITE_URL,
   output: 'static',
   trailingSlash: 'always',
+  // theme.css pulls in Tailwind itself, so its own rules keep a predictable order.
   integrations: [
-    tailwind(),
+    tailwind({ applyBaseStyles: false }),
     // Pages still under technical review stay out of the sitemap.
     sitemap({ filter: (page) => !isUnverified(new URL(page).pathname) }),
   ],

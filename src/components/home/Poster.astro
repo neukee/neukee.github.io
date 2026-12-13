@@ -1,0 +1,26 @@
+---
+import BrandMark from '../BrandMark.astro';
+import { PHONE_DISPLAY, PHONE_HREF, REPO } from '../../data/contact';
+---
+
+<section class="poster">
+  <svg class="poster-threads" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="tone-runtime" d="M0 216C140 140 300 236 420 206C520 181 540 40 680 34C840 27 1040 52 1200 22" />
+    <path class="tone-lockfile" d="M1000 37C1080 38 1140 46 1200 62" />
+    <path class="tone-framework" d="M0 462C160 420 300 430 480 440" />
+  </svg>
+  <div>
+    <BrandMark class="cat-mark" />
+    <h2>Upgrade with <em>evidence.</em></h2>
+  </div>
+  <div class="poster-actions">
+    <p>Version 0.1.0 is being built in the open. Follow it, or ask for early access for your team.</p>
+    <div class="cta-row">
+      <a class="btn" href="/contact/#early-access">Request early access for your team</a>
+      <a class="btn ghost" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>
+    </div>
+    <p class="talk">Prefer to talk? <a href={PHONE_HREF}>{PHONE_DISPLAY}</a></p>
+  </div>
+</section>
+
+<p class="talk after-poster" id="upgrade-audit">Want your upgrade written up? <a href="/contact/#upgrade-audit">Founding upgrade audits</a> start after version 0.1.0 ships.</p>

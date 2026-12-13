@@ -1,0 +1,136 @@
+---
+import BrandMark from '../BrandMark.astro';
+import { FINDINGS } from '../../data/sample';
+import { LAYERS, byId, interestLink } from '../../data/platform';
+import StatusPill from '../StatusPill.astro';
+
+const flagged = new Set<string>(FINDINGS.map((finding) => finding.id));
+const planned = [byId.watch, byId.fleet, byId.prove];
+const short = { scan: 'Scan', verify: 'Verify', watch: 'Watch', fleet: 'Fleet', prove: 'Prove' };
+const failing = FINDINGS.filter((finding) => finding.severity === 'action required').length;
+
+// What it reads: where each file sits (deploy, install, app) and which calls join them.
+const columns = [
+  { x: 20, label: 'Deploy', files: [['nvmrc', '.nvmrc'], ['runtime', 'Dockerfile'], ['ci', 'ci.yml']] },
+  { x: 215, label: 'Install', files: [['package', 'package.json'], ['lockfile', 'pnpm-lock.yaml'], ['canvas', 'canvas@2.11.2']] },
+  { x: 410, label: 'App', files: [['config', 'next.config'], ['framework', 'page.tsx'], ['layout', 'layout.tsx']] },
+];
+const rowY = [86, 196, 306];
+const threads = [
+  { tone: 'runtime', d: 'M95 122 V196', mismatch: true },
+  { tone: 'runtime', d: 'M170 214 C195 214 190 104 215 104', mismatch: false },
+  { tone: 'lockfile', d: 'M290 122 V196', mismatch: false },
+  { tone: 'lockfile', d: 'M290 232 V306', mismatch: false },
+  { tone: 'framework', d: 'M485 122 V196', mismatch: false },
+  { tone: 'framework', d: 'M485 232 V306', mismatch: false },
+];
+---
+
+<div class="panel" data-panel data-view="findings" data-focus="all">
+  <BrandMark class="peek cat-mark" />
+  <ol class="rail" aria-label="Platform layers">
+    {LAYERS.map((layer) => (
+      <li data-kind={layer.status}>
+        <button type="button" data-rail={layer.id} data-show={layer.id === 'scan' ? 'findings' : layer.id} aria-pressed={layer.id === 'scan' ? 'true' : 'false'} title={`${layer.name}: ${layer.status}`}>{short[layer.id]}</button>
+      </li>
+    ))}
+  </ol>
+  <p class="badge-box"><span class="badge">Invented sample repo</span> <span>Illustration of v0.1.0, not real output</span></p>
+
+  <div class="panel-body">
+    <div class="view view-findings" data-pane="findings">
+      {FINDINGS.map((finding) => (
+        <section class={`flow tone-${finding.id}`} data-flow={finding.id}>
+          <header><b>{finding.title}</b><span class="severity" data-severity={finding.severity}>{finding.severity}</span></header>
+          <ul class="chain">
+            {finding.nodes.map((node) => (
+              <li class={node.flagged ? 'is-flagged' : node.branch ? 'is-branch' : ''}>
+                {node.flagged
+                  ? <button type="button" data-open={finding.id}>{node.label}</button>
+                  : <span>{node.label}</span>}
+              </li>
+            ))}
+          </ul>
+          <p>{finding.message}</p>
+        </section>
+      ))}
+    </div>
+
+    <div class="view view-code" data-pane="code" hidden>
+      {FINDINGS.map((finding) => (
+        <article class={`code tone-${finding.id}`} data-code={finding.id} hidden={finding.id !== 'framework'}>
+          <header><code>{finding.file}</code><span class="severity" data-severity={finding.severity}>{finding.severity}</span></header>
+          <ol>
+            {finding.lines.map((line) => (
+              <li class={line.mark ? `is-${line.mark}` : ''}>
+                <span class="ln">{line.n}</span>
+                <span class="sign">{line.mark === 'add' ? '+' : line.mark === 'remove' ? '−' : ''}</span>
+                <code>{line.text}</code>
+              </li>
+            ))}
+          </ol>
+          <p class="rule-id"><code>{finding.code}</code></p>
+          <p>{finding.message}</p>
+          <p class="fix">{finding.fix}</p>
+          <p><a class="link-line" href={finding.source.href} target="_blank" rel="noreferrer">{finding.source.label}</a></p>
+        </article>
+      ))}
+    </div>
+
+    <div class="view view-map" data-pane="map" hidden>
+      <svg viewBox="0 0 580 376" role="group" aria-label="Map of the sample repository: deploy, install and app files, with the calls between them">
+        {columns.map((column) => (
+          <Fragment>
+            <rect class="module" x={column.x - 8} y="44" width="166" height="320" rx="18" />
+            <text class="module-name" x={column.x + 4} y="66">{column.label}</text>
+          </Fragment>
+        ))}
+        {threads.map((thread) => <path class={`map-thread tone-${thread.tone}${thread.mismatch ? ' is-mismatch' : ''}`} d={thread.d} />)}
+        {columns.map((column) => column.files.map(([key, name], row) => (
+          <g class={flagged.has(key!) ? `block tone-${key} is-flagged` : 'block'} data-map={key} data-open={flagged.has(key!) ? key : undefined}>
+            <rect x={column.x} y={rowY[row]} width="150" height="36" rx="10" />
+            <text x={column.x + 75} y={rowY[row]! + 23}>{name}</text>
+          </g>
+        )))}
+      </svg>
+      <p class="legend">Outlined files carry a finding. The dashed thread is a version mismatch.</p>
+    </div>
+
+    <div class="view view-verify" data-pane="verify" hidden>
+      <h4>Fail the job on <StatusPill status={byId.verify.status} /></h4>
+      <div class="levels" role="group" aria-label="Fail level">
+        <button type="button" data-level="action-required" aria-pressed="true">action required</button>
+        <button type="button" data-level="warning" aria-pressed="false">warning</button>
+        <button type="button" data-level="never" aria-pressed="false">never</button>
+      </div>
+      <ul class="gate-list">
+        {FINDINGS.map((finding) => (
+          <li class={finding.severity === 'action required' ? 'is-failing' : ''} data-gate-item={finding.id}>
+            <code>{finding.code}</code><span class="severity" data-severity={finding.severity}>{finding.severity}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="gate" data-gate data-exit="1">Exit code 1: the job fails on {failing} finding.</p>
+      <p class="legend">The level is set with <code>--fail-on</code>.</p>
+    </div>
+
+    {planned.map((layer) => (
+      <div class="view view-plan" data-pane={layer.id} hidden>
+        <h4>{layer.name} <StatusPill status={layer.status} /></h4>
+        <ul class="plan">
+          {layer.capabilities.map(({ name, detail }) => <li><b>{name}</b><span>{detail}</span></li>)}
+        </ul>
+        <a class="btn sm" href={interestLink(layer.id)}>Request early access</a>
+      </div>
+    ))}
+  </div>
+
+  <div class="panel-bar">
+    <div role="group" aria-label="Scan views">
+      <button type="button" data-tab="findings" aria-pressed="true">Findings</button>
+      <button type="button" data-tab="code" aria-pressed="false">Code</button>
+      <button type="button" data-tab="map" aria-pressed="false">What it reads</button>
+    </div>
+    <button type="button" class="next" data-next>Next finding</button>
+  </div>
+</div>

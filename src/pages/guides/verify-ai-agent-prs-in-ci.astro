@@ -13,12 +13,12 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-emerald-300" href="#mock-gap">The mock gap</a>
-    <a class="block hover:text-emerald-300" href="#baseline">Build a trustworthy baseline</a>
-    <a class="block hover:text-emerald-300" href="#diff">Compare behavior</a>
-    <a class="block hover:text-emerald-300" href="#noise">Control noise</a>
-    <a class="block hover:text-emerald-300" href="#security">Run safely</a>
-    <a class="block hover:text-emerald-300" href="#adoption">Adopt the signal</a>
+    <a class="block hover:text-ok" href="#mock-gap">The mock gap</a>
+    <a class="block hover:text-ok" href="#baseline">Build a trustworthy baseline</a>
+    <a class="block hover:text-ok" href="#diff">Compare behavior</a>
+    <a class="block hover:text-ok" href="#noise">Control noise</a>
+    <a class="block hover:text-ok" href="#security">Run safely</a>
+    <a class="block hover:text-ok" href="#adoption">Adopt the signal</a>
   </Fragment>
 
   <p>Renovate, Dependabot, and AI coding agents can produce a large volume of plausible pull requests. The difficulty is not determining whether a diff compiles; it is establishing whether the candidate still behaves correctly at the boundaries that matter to your service. A pull request can pass every unit test and still drop an authorization cookie, change a cache header, stop persisting a database row, or subtly alter a response after a transitive dependency update.</p>
@@ -78,5 +78,5 @@ jobs:
   <p>Start with one high-value service and a small set of stable scenarios. Run the new comparison in advisory mode while engineers inspect false positives and improve the harness. Establish which differences should block merge, which require an acknowledgment, and which are informational. Only promote a required status after the system can distinguish an unavailable test environment from a real behavioral regression.</p>
   <p>When a difference is expected, attach a short explanation to the change record and add a focused regression test if the new behavior is part of the intended contract. Do not create a blanket suppression tied to a PR number; it will disappear from view while the code remains. If the difference is unexpected, the report should make it possible to replay the same scenario locally with the same input fixture and base SHA.</p>
   <p>Measure whether the extra check catches issues earlier, how often it is unstable, and how long it adds to CI. Keep a small test suite that exercises the comparator itself: a changed status must be reported, a dropped cookie must remain visible, a database delta must be attributable, and a volatile field must only be normalized when explicitly configured. The verification system is also software and needs its own tests.</p>
-  <p>Neukee's behavioral engine is planned, not released: the idea is to compare a pull request's behavior against a cached baseline from the main branch on your own tests, including HTTP and <code>undici</code> observations and PostgreSQL row changes, with repeat runs to surface noise. A report like that can help reviewers focus on meaningful differences in dependency and AI-agent pull requests. It cannot certify correctness, replace code review, or eliminate the need for a sandbox. Keep the harness transparent, make its limits obvious, and require a human to decide whether a behavioral change is acceptable.</p>
+  <p>Behavior verification is planned for the <a href="/platform/#prove">Neukee platform</a> and open to early access. The idea is to compare a pull request's behavior against a cached baseline from the main branch on your own tests, including HTTP and <code>undici</code> observations and PostgreSQL row changes, with repeat runs to surface noise. A report like that can help reviewers focus on meaningful differences in dependency and AI-agent pull requests. It cannot certify correctness, replace code review, or eliminate the need for a sandbox. Keep the harness transparent, make its limits obvious, and require a human to decide whether a behavioral change is acceptable.</p>
 </GuideLayout>

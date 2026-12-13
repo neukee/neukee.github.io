@@ -1,0 +1,68 @@
+---
+import { faqs } from '../../data/faq';
+import { REPO } from '../../data/contact';
+import { COMPLEMENTS, GUARANTEES, NOT_NEUKEE, QUALITY_GATE } from '../../data/platform';
+import StatusPill from '../StatusPill.astro';
+
+const steps = [
+  ['Read', 'Your repository', 'Runtime declarations, lockfiles, source and config, read as data where they already are.'],
+  ['Match', 'The rule catalog', 'Each rule comes from an official release note or migration guide.'],
+  ['Report', 'Four formats', 'Terminal, Markdown, JSON and SARIF, with the file, line and source for every finding.'],
+  ['Review', 'The pull request', 'A summary comment and code scanning results, with the fail level you chose.'],
+];
+---
+
+<section class="band" id="why-now">
+  <h2><span class="hl">Why now</span></h2>
+  <div class="reasons">
+    <article>
+      <h3>Upgrades don’t wait for a project</h3>
+      <p>Dependabot can open version-update pull requests on a schedule, with nobody asking. A coding agent can open one too.</p>
+      <a class="link-line" href="https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates" target="_blank" rel="noreferrer">GitHub Docs: version updates</a>
+    </article>
+    <article>
+      <h3>Node.js 22 ends on April 30, 2027</h3>
+      <p>After that date the release line gets no more updates, security patches included.</p>
+      <a class="link-line" href="https://github.com/nodejs/release" target="_blank" rel="noreferrer">Node.js release schedule</a>
+    </article>
+    <article>
+      <h3>A change can’t be its own evidence</h3>
+      <p>Reading changelogs doesn’t scale, and the AI that wrote a change can’t vouch for it. Neukee is being built to be the independent, sourced, repeatable check.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band split">
+  <div>
+    <h2><span class="hl">What holds today</span></h2>
+    <p>These are rules of the scanner, each enforced by a test or by review.</p>
+    <dl class="boundaries">
+      {GUARANTEES.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+    </dl>
+    <p><a class="link-line" href={`${REPO}#guarantees`} target="_blank" rel="noreferrer">Check them in the scanner repository</a></p>
+    <h3 class="gate-title">What every release has to pass</h3>
+    <ul class="gate-rules">{QUALITY_GATE.map((rule) => <li>{rule}</li>)}</ul>
+    <p><a class="link-line" href="/security/">Read the security model</a></p>
+  </div>
+  <div class="faq">
+    <h2><span class="hl">Questions you may have</span></h2>
+    {faqs.slice(0, 6).map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    <p><a class="link-line" href="/faq/">All questions</a></p>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <h2><span class="hl">How it works</span></h2>
+  <p class="band-lede">From a checkout to a reviewed pull request, on your own machine or runner. <StatusPill status="v0.1.0" /></p>
+  <ol class="steps">
+    {steps.map(([name, title, detail]) => <li><b>{name}</b><h3>{title}</h3><p>{detail}</p></li>)}
+  </ol>
+</section>
+
+<section class="band" id="not">
+  <h2><span class="hl">What Neukee is not</span></h2>
+  <dl class="nots">
+    {NOT_NEUKEE.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+  </dl>
+  <p class="band-lede">{COMPLEMENTS}</p>
+</section>

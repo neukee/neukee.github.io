@@ -13,10 +13,10 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#why-green-isnt-enough">Why green is not enough</a>
-    <a class="block hover:text-violet-200" href="#baseline">Pin the baseline</a>
-    <a class="block hover:text-violet-200" href="#compare">Compare meaningful behavior</a>
-    <a class="block hover:text-violet-200" href="#isolation">Keep the test safe</a>
+    <a class="block hover:text-accent" href="#why-green-isnt-enough">Why green is not enough</a>
+    <a class="block hover:text-accent" href="#baseline">Pin the baseline</a>
+    <a class="block hover:text-accent" href="#compare">Compare meaningful behavior</a>
+    <a class="block hover:text-accent" href="#isolation">Keep the test safe</a>
   </Fragment>
   <p>Automated pull requests are valuable because they arrive continuously and keep small upgrades moving. They are also easy to review too quickly: dependency bots show a version diff, AI coding agents add a convincing explanation, and the CI badge turns green. None of those facts alone establishes that the new dependency or code preserves the behavior users rely on.</p>
   <p>This does not make automated authors less trustworthy than humans. It means a repository needs the same review evidence for every change, regardless of who or what proposed it. The practical addition is a focused comparison between a trusted base revision and the candidate, executed with the same inputs in an isolated environment.</p>

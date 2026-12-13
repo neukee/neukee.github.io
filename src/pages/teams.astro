@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusPill from '../components/StatusPill.astro';
+import { PHONE_DISPLAY, PHONE_HREF, REPO } from '../data/contact';
+import { GUARANTEES, byId, interestLink } from '../data/platform';
+
+const description = 'Neukee for engineering leaders and platform teams: fleet-wide upgrade readiness, organization policy, audit evidence and a self-hosted security model. Planned, in early access.';
+const [fleetReport, policy, audit, catalogs, selfHosted] = byId.fleet.capabilities;
+const areas = [
+  { id: 'fleet-view', title: 'One view of every repository', body: 'Which services are ready, which are blocked, and by what. Planned as a single report across your organization, so a migration plan starts from evidence instead of a spreadsheet of guesses.', capabilities: [fleetReport!] },
+  { id: 'policy', title: 'Policy you set once', body: 'Choose the targets repositories must meet and which findings block a merge. Planned to apply across the organization, with your own rule catalogs for internal libraries.', capabilities: [policy!, catalogs!] },
+  { id: 'audit', title: 'Evidence you can show later', body: 'When someone asks what was checked before a release, the answer should be a dated, signed report you can compare with the last one.', capabilities: [audit!] },
+];
+const steps = [
+  ['Send a request', 'The contact page opens a draft in your own email client. Nothing is sent until you press send, and there is no account.'],
+  ['Say what you run', 'How many repositories, what you are upgrading, and which layer you care about. Leave out source code and credentials.'],
+  ['We reply by email', 'We talk through your repositories and what you need from the platform.'],
+];
+---
+
+<BaseLayout title="For teams | Neukee" {description} canonicalPath="/teams/">
+  <section class="border-b border-rule bg-paper-2">
+    <div class="mx-auto max-w-5xl px-5 py-16 lg:px-8 lg:py-24">
+      <h1 class="max-w-3xl text-4xl sm:text-6xl">Upgrade readiness your whole organization can act on.</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">For engineering leaders and platform teams who answer for many repositories at once.</p>
+      <p class="mt-5 flex max-w-2xl flex-wrap items-center gap-3 rounded-lg border border-rule bg-paper p-4 text-sm leading-6 text-ink-2"><StatusPill status={byId.fleet.status} /> <span>Fleet and Teams is planned and not available yet. What is described here is what you can ask for early access to.</span></p>
+      <p class="mt-8 flex flex-wrap gap-3">
+        <a class="btn" href={interestLink('fleet')}>Request early access</a>
+        <a class="btn ghost" href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl px-5 py-14 lg:px-8 lg:py-20">
+    {areas.map((area) => (
+      <section id={area.id} class="grid gap-6 border-t border-rule py-10 md:grid-cols-2">
+        <div>
+          <h2 class="text-2xl">{area.title}</h2>
+          <p class="mt-3 leading-7 text-muted">{area.body}</p>
+        </div>
+        <ul class="grid content-start gap-3">
+          {area.capabilities.map((capability) => (
+            <li class="capability is-planned">
+              <h3 class="flex flex-wrap items-center justify-between gap-2 text-base">{capability.name} <StatusPill status={capability.status} /></h3>
+              <p class="mt-2 text-sm leading-6 text-muted">{capability.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section id="security-model" class="border-t border-rule py-10">
+      <h2 class="text-2xl">Self-hosted and offline</h2>
+      <p class="mt-3 max-w-2xl leading-7 text-muted">The model the platform is built on is local-first. These rules hold today for the scanner; the fleet layer is planned to keep them.</p>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        {GUARANTEES.map(([term, detail]) => <div class="card p-5"><dt class="font-semibold">{term}</dt><dd class="mt-2 text-sm leading-6 text-muted">{detail}</dd></div>)}
+        <div class="capability is-planned">
+          <dt class="flex flex-wrap items-center justify-between gap-2 font-semibold">{selfHosted!.name} <StatusPill status={selfHosted!.status} /></dt>
+          <dd class="mt-2 text-sm leading-6 text-muted">{selfHosted!.detail}</dd>
+        </div>
+      </dl>
+      <p class="mt-6"><a class="link-line" href="/security/">Read the security model</a></p>
+    </section>
+
+    <section id="early-access" class="border-t border-rule pt-10">
+      <h2 class="text-2xl">How early access works</h2>
+      <ol class="mt-6 grid gap-4 md:grid-cols-3">
+        {steps.map(([title, detail], index) => <li class="card p-5"><h3 class="text-base">{index + 1}. {title}</h3><p class="mt-2 text-sm leading-6 text-muted">{detail}</p></li>)}
+      </ol>
+      <p class="mt-8 flex flex-wrap items-center gap-5">
+        <a class="btn" href={interestLink('fleet')}>Request early access</a>
+        <a class="link-line" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

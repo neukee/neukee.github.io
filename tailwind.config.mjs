@@ -3,42 +3,25 @@ export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
+      // Colours are CSS variables (src/styles/theme.css), so every utility follows light and dark.
       colors: {
-        ink: '#09090B',
-        surface: '#111113',
-        line: '#27272A',
-        // Brand: monochrome. The violet and emerald scales are remapped to neutrals so
-        // accent classes render in the Neukee black-and-white identity.
-        // Secondary text greys, lightened to meet WCAG AA contrast (4.5:1) on the near-black surfaces.
-        zinc: { 500: '#8E8E96', 600: '#7F7F88' },
-        violet: {
-          100: '#FAFAFA', 200: '#F0F0F0', 300: '#D4D4D4', 400: '#FAFAFA',
-          500: '#E5E5E5', 600: '#737373',
-        },
-        emerald: {
-          100: '#FAFAFA', 200: '#F0F0F0', 300: '#E5E5E5', 400: '#FAFAFA',
-          500: '#F5F5F5', 950: '#0A0A0A',
-        },
+        ink: 'var(--ink)',
+        'ink-2': 'var(--ink-2)',
+        muted: 'var(--muted)',
+        rule: 'var(--rule)',
+        'rule-strong': 'var(--rule-strong)',
+        paper: 'var(--paper)',
+        'paper-2': 'var(--paper-2)',
+        accent: 'var(--violet)',
+        ok: 'var(--emerald-ink)',
+        warn: 'var(--amber-ink)',
+        danger: 'var(--red-ink)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        sans: ['var(--f-ui)'],
+        mono: ['var(--f-mono)'],
       },
-      borderRadius: {
-        md: '1rem',
-        lg: '1.5rem',
-        xl: '1.75rem',
-        '2xl': '2rem',
-        '3xl': '2.25rem',
-      },
-      boxShadow: {
-        'glass-inset': 'inset 0 1px 0 rgba(255,255,255,.16)',
-        'glass-depth': '0 24px 80px rgba(0,0,0,.32)',
-      },
-      backgroundImage: {
-        'hero-grid': 'linear-gradient(rgba(63,63,70,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(63,63,70,.22) 1px, transparent 1px)',
-      },
+      borderRadius: { md: '.75rem', lg: '1rem', xl: '1.25rem', '2xl': '1.625rem' },
     },
   },
   plugins: [],

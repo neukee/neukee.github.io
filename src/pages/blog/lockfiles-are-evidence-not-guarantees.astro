@@ -13,10 +13,10 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#what-lockfiles-answer">What a lockfile answers</a>
-    <a class="block hover:text-violet-200" href="#native-boundary">Find platform boundaries</a>
-    <a class="block hover:text-violet-200" href="#peer-graph">Read peer constraints</a>
-    <a class="block hover:text-violet-200" href="#test-resolution">Test the resolved graph</a>
+    <a class="block hover:text-accent" href="#what-lockfiles-answer">What a lockfile answers</a>
+    <a class="block hover:text-accent" href="#native-boundary">Find platform boundaries</a>
+    <a class="block hover:text-accent" href="#peer-graph">Read peer constraints</a>
+    <a class="block hover:text-accent" href="#test-resolution">Test the resolved graph</a>
   </Fragment>
   <p>A committed lockfile is one of the most useful artifacts in an upgrade review. It records the dependency graph the package manager resolved, including transitive versions that do not appear in a developer’s first pass over <code>package.json</code>. But a lockfile is not a compatibility certificate. It cannot prove a native binary exists for a target architecture, that an install script will compile, or that a peer dependency combination behaves correctly at runtime.</p>
   <p>The right stance is neither “the lockfile is enough” nor “we need to run an install to learn anything.” Read the resolved graph to focus the investigation, then exercise the parts whose compatibility depends on the environment.</p>

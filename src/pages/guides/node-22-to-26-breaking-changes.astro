@@ -30,15 +30,15 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#timeline">Which version to target</a>
-    <a class="block hover:text-violet-200" href="#before-you-start">Before you start</a>
-    <a class="block hover:text-violet-200" href="#removed">Removed APIs</a>
-    <a class="block hover:text-violet-200" href="#new-warnings">New deprecation warnings</a>
-    <a class="block hover:text-violet-200" href="#tls">TLS and crypto</a>
-    <a class="block hover:text-violet-200" href="#native">Native addons</a>
-    <a class="block hover:text-violet-200" href="#modules">Modules and globals</a>
-    <a class="block hover:text-violet-200" href="#tooling">Corepack and platforms</a>
-    <a class="block hover:text-violet-200" href="#checklist">Checklist</a>
+    <a class="block hover:text-accent" href="#timeline">Which version to target</a>
+    <a class="block hover:text-accent" href="#before-you-start">Before you start</a>
+    <a class="block hover:text-accent" href="#removed">Removed APIs</a>
+    <a class="block hover:text-accent" href="#new-warnings">New deprecation warnings</a>
+    <a class="block hover:text-accent" href="#tls">TLS and crypto</a>
+    <a class="block hover:text-accent" href="#native">Native addons</a>
+    <a class="block hover:text-accent" href="#modules">Modules and globals</a>
+    <a class="block hover:text-accent" href="#tooling">Corepack and platforms</a>
+    <a class="block hover:text-accent" href="#checklist">Checklist</a>
   </Fragment>
 
   <p>Node.js 26 has been the Active LTS line since October 28, 2026, and Node.js 22 reaches end of life on April 30, 2027. Moving from 22 to 26 crosses four majors (23, 24, 25 and 26). This guide lists the changes between them that can break a working application, taken from the official changelogs and the Node.js 26 deprecation list, with a quick search for each one.</p>
@@ -182,5 +182,5 @@ rg -n '"packageManager"' -g 'package.json'</code></pre>
   </ul>
 
   <h2 id="neukee">Where Neukee fits</h2>
-  <p>Neukee is an open-source, local-first scanner for upgrades like this one. Version 0.1.0, planned for December 8, 2026, is built to flag Node.js versions that disagree across your repository, versions below your target or past end of life, and dependencies that run install scripts, each linked to its official source. Rules for the removed APIs in this guide are planned after launch. Follow it on <a href="https://github.com/neukee/neukee">GitHub</a>.</p>
+  <p><a href="/platform/">Neukee</a> is being built to verify upgrades like this one. Its open-source, local-first scanner, v0.1.0, is in development and is being built to flag Node.js versions that disagree across your repository, versions below your target or past end of life, and dependencies that run install scripts, each linked to its official source. Rules for the removed APIs in this guide are planned, in early access. Follow it on <a href="https://github.com/neukee/neukee">GitHub</a>.</p>
 </GuideLayout>

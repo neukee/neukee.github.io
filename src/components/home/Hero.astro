@@ -1,0 +1,56 @@
+---
+import { FINDINGS } from '../../data/sample';
+import { REPO } from '../../data/contact';
+import { LANE_END, LANE_Y, START_X, VIEW, placeNodes } from '../../scripts/geometry';
+import StatusPill from '../StatusPill.astro';
+const labelTops = LANE_Y.map((y) => `top:${(y / VIEW.height) * 100}%`);
+---
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="count"><b data-count>{FINDINGS.length}</b> <span data-unit>findings</span></p>
+    <h1>Evidence for every upgrade, <em>before it reaches production.</em></h1>
+    <p class="hero-sub">Repeatable, sourced, local-first evidence about what may break in a real Node.js or Next.js upgrade. Comparing behavior before and after is planned.</p>
+    <div class="cta-row">
+      <a class="btn" href="/contact/#early-access">Request early access</a>
+      <a class="link-line" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>
+    </div>
+    <p class="hero-status"><span><StatusPill status="v0.1.0" /> in development</span><span><StatusPill status="Early access" /> open for requests</span></p>
+  </div>
+
+  <div class="hero-art" data-art data-state="done">
+    <div class="drawing">
+      <svg viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} aria-hidden="true" focusable="false">
+        <g data-threads></g>
+        <g class="lanes">
+          {FINDINGS.map((finding, lane) => (
+            <g class={`tone-${finding.id}`}>
+              <path class="lane-line" d={`M${START_X} ${LANE_Y[lane]}H${LANE_END[lane]}`} />
+              <circle cx={START_X} cy={LANE_Y[lane]} r="7" />
+              {placeNodes(lane).map((node, i) => (
+                <g class={node.flagged ? 'node is-flagged' : 'node'} style={`--i:${lane * 2 + i}`}>
+                  {node.drop && <path class="drop" d={node.drop} />}
+                  <rect x={node.x - 10} y={node.y - 10} width="20" height="20" rx="6" />
+                  <path class="glyph" d={node.flagged ? `M${node.x} ${node.y - 5}v6m0 3.6v.4` : `M${node.x - 4.5} ${node.y}l3 3.2 6-6.4`} />
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+      </svg>
+      <ul class="lane-labels">
+        {FINDINGS.map((finding, lane) => (
+          <li class={`tone-${finding.id}`} style={labelTops[lane]}>
+            <b>{finding.title}</b> <span>{finding.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="art-note">Illustration: a v0.1.0 scan of an invented repository.</p>
+    <button class="btn ghost untangle" type="button" data-untangle hidden>Untangle it</button>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/hero';
+</script>

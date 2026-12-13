@@ -18,12 +18,12 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-29" modified="2026-11-29" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#two-kinds">Two kinds of declaration</a>
-    <a class="block hover:text-violet-200" href="#platforms">What each platform reads</a>
-    <a class="block hover:text-violet-200" href="#ranges">Wide ranges move by themselves</a>
-    <a class="block hover:text-violet-200" href="#docker">Floating Docker tags</a>
-    <a class="block hover:text-violet-200" href="#real">What real upgrades show</a>
-    <a class="block hover:text-violet-200" href="#check">How to check</a>
+    <a class="block hover:text-accent" href="#two-kinds">Two kinds of declaration</a>
+    <a class="block hover:text-accent" href="#platforms">What each platform reads</a>
+    <a class="block hover:text-accent" href="#ranges">Wide ranges move by themselves</a>
+    <a class="block hover:text-accent" href="#docker">Floating Docker tags</a>
+    <a class="block hover:text-accent" href="#real">What real upgrades show</a>
+    <a class="block hover:text-accent" href="#check">How to check</a>
   </Fragment>
 
   <p>A team upgrades to Node.js 26. The <code>.nvmrc</code> says 26, every laptop runs 26, the tests pass. Production keeps running 24, or jumps to a version nobody tested. Nothing is broken in the code: the deploy platform was reading a different file all along.</p>
@@ -56,5 +56,5 @@ rg -n 'node-version' .github/workflows          # CI</code></pre>
   <p>Then check the hosting platform's setting for the project. Every one of these should name the same major. Where a platform reads <code>engines.node</code>, that line is your production version: change it in the same pull request as everything else.</p>
 
   <h2 id="neukee">Where Neukee fits</h2>
-  <p>This is the check Neukee is built around. Its first version, planned for December 8, 2026, reads a repository without running it and reports, per package, Node.js declarations that disagree, versions below your upgrade target and versions past end of life, each finding pointing at the line and linking its official source. Run it before an upgrade and again in CI, so the next version bump changes every source at once. <a href="https://github.com/neukee/neukee">Neukee on GitHub</a>.</p>
+  <p>This is the check <a href="/platform/">Neukee</a> is built around. Its first version, v0.1.0, now in development, is being built to read a repository without running it and report, per package, Node.js declarations that disagree, versions below your upgrade target and versions past end of life, each finding pointing at the line and linking its official source. Once it is released, run it before an upgrade and again in CI, so the next version bump changes every source at once. <a href="https://github.com/neukee/neukee">Neukee on GitHub</a>.</p>
 </GuideLayout>

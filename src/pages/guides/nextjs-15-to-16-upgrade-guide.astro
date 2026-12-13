@@ -14,16 +14,16 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-24" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#before-you-start">Before you start</a>
-    <a class="block hover:text-violet-200" href="#runtime">Node.js and TypeScript</a>
-    <a class="block hover:text-violet-200" href="#turbopack">Turbopack by default</a>
-    <a class="block hover:text-violet-200" href="#async-apis">Async request APIs</a>
-    <a class="block hover:text-violet-200" href="#proxy">middleware becomes proxy</a>
-    <a class="block hover:text-violet-200" href="#images">next/image defaults</a>
-    <a class="block hover:text-violet-200" href="#caching">Caching APIs</a>
-    <a class="block hover:text-violet-200" href="#routes">Routes and build output</a>
-    <a class="block hover:text-violet-200" href="#removals">Removed APIs and config</a>
-    <a class="block hover:text-violet-200" href="#checklist">Checklist</a>
+    <a class="block hover:text-accent" href="#before-you-start">Before you start</a>
+    <a class="block hover:text-accent" href="#runtime">Node.js and TypeScript</a>
+    <a class="block hover:text-accent" href="#turbopack">Turbopack by default</a>
+    <a class="block hover:text-accent" href="#async-apis">Async request APIs</a>
+    <a class="block hover:text-accent" href="#proxy">middleware becomes proxy</a>
+    <a class="block hover:text-accent" href="#images">next/image defaults</a>
+    <a class="block hover:text-accent" href="#caching">Caching APIs</a>
+    <a class="block hover:text-accent" href="#routes">Routes and build output</a>
+    <a class="block hover:text-accent" href="#removals">Removed APIs and config</a>
+    <a class="block hover:text-accent" href="#checklist">Checklist</a>
   </Fragment>
 
   <p>Next.js 16 finishes several changes that Next.js 15 started. Some fail loudly at build time, like a custom <code>webpack</code> config or a parallel route without <code>default.js</code>. Others are quiet: synchronous <code>cookies()</code> calls, image quality coerced to 75, a Docker image still on Node.js 18. This guide lists every breaking change in the official upgrade guide, explains it in a sentence or two, and gives a quick search to find it in your repository.</p>
@@ -137,5 +137,5 @@ rg -n 'experimental_ppr|unstable_rootParams' app src</code></pre>
   </ul>
 
   <h2 id="neukee">Where Neukee fits</h2>
-  <p>Neukee is an open-source, local-first scanner for these upgrades. Version 0.1.0, planned for December 8, 2026, is built to flag synchronous request APIs, middleware that must become proxy, custom webpack config, removed config keys, <code>next lint</code> scripts and parallel route slots without <code>default</code>, plus Node.js version drift across your repo, each linked to the official note it comes from. Follow it on <a href="https://github.com/neukee/neukee">GitHub</a>.</p>
+  <p><a href="/platform/">Neukee</a> is being built to verify upgrades like this one. Its open-source, local-first scanner, v0.1.0, is in development and is being built to flag synchronous request APIs, middleware that must become proxy, custom webpack config, removed config keys, <code>next lint</code> scripts and parallel route slots without <code>default</code>, plus Node.js version drift across your repo, each linked to the official note it comes from. Follow it on <a href="https://github.com/neukee/neukee">GitHub</a>.</p>
 </GuideLayout>
