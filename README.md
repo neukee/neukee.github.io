@@ -42,4 +42,4 @@ The contact address and social profiles live in [`src/site.ts`](src/site.ts).
 - No invented output, numbers, customers or install commands. Nothing is published on npm until version 0.1.0.
 - Technical pages list the official sources they were checked against (the `sources` prop of `GuideLayout`).
 - Pages that haven't been checked yet are listed in [`src/content-status.mjs`](src/content-status.mjs). They stay published but carry `noindex`, are left out of the sitemap and `llms.txt`, and show readers a review note. Remove a path once its claims are verified.
-- Brand: monochrome. The cat mark lives in `src/components/BrandMark.astro` and `public/brand/`.
+- Brand: the cat mark stays monochrome (`src/components/BrandMark.astro`, `public/brand/`). Page accents are the thread colours in `src/styles/theme.css`: violet for runtime, amber for lockfile, emerald for framework, red for behaviour and blockers.

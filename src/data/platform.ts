@@ -21,11 +21,12 @@ export const STATUS_MEANING: Record<Status, string> = {
   'Early access': 'Planned. You can request early access.',
 };
 
-type Row = [name: string, problem: string, detail: string];
+// A row takes its layer's status unless it says otherwise.
+type Row = [name: string, problem: string, detail: string, status?: Status];
 
 const layer = (id: LayerId, name: string, status: Status, problem: string, summary: string, rows: Row[]): Layer => ({
   id, name, status, problem, summary,
-  capabilities: rows.map(([rowName, rowProblem, detail]) => ({ name: rowName, problem: rowProblem, detail, status })),
+  capabilities: rows.map(([rowName, rowProblem, detail, own = status]) => ({ name: rowName, problem: rowProblem, detail, status: own })),
 });
 
 export const LAYERS: Layer[] = [
@@ -48,18 +49,20 @@ export const LAYERS: Layer[] = [
   layer('verify', 'Verify every PR', 'v0.1.0',
     'One clean scan doesn’t stop the next pull request from undoing it.',
     'The same evidence on every pull request, inside your own CI.', [
-      ['GitHub Action', 'Checks that depend on someone remembering get skipped.',
-        'Runs on every pull request.'],
-      ['One summary comment', 'Bot comments pile up and stop being read.',
-        'One pull request comment, updated in place.'],
+      ['CI workflow', 'Checks that depend on someone remembering get skipped.',
+        'A GitHub Actions workflow you copy into your repository runs the scan on every pull request.'],
       ['Code scanning upload', 'Findings get lost in build logs.',
         'Uploads SARIF to GitHub code scanning.'],
-      ['Baselines', 'Old findings bury the new one.',
-        'Accept known findings and fail only on new ones.'],
       ['Exit codes and fail levels', 'Teams disagree on what should block a merge.',
         'Choose with --fail-on which findings fail the job.'],
       ['Least privilege', 'A CI token with more rights than it needs is a liability.',
         'Permissions are granted only for the features you turn on.'],
+      ['Packaged GitHub Action', 'Copied workflow files drift between repositories.',
+        'One step in place of the copied workflow, with a job summary.', 'Early access'],
+      ['One summary comment', 'Bot comments pile up and stop being read.',
+        'One pull request comment, updated in place.', 'Early access'],
+      ['Baselines', 'Old findings bury the new one.',
+        'Accept known findings and fail only on new ones.', 'Early access'],
     ]),
   layer('watch', 'Watch continuously', 'Early access',
     'Upgrades keep arriving after the migration ends.',

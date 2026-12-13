@@ -47,7 +47,8 @@ const planned = [byId.watch, byId.fleet, byId.prove];
       <span class="pin" data-pin></span>
       <h3><span class="hl">{verify.name}</span> <StatusPill status={verify.status} /></h3>
       <p class="problem">{verify.problem}</p>
-      <p>{verify.summary} A GitHub Action, one summary comment updated in place, SARIF in code scanning, baselines, and the fail level you choose.</p>
+      <p>{verify.summary} A workflow you copy into your repository runs the scan, uploads SARIF to code scanning and fails the job at the level you choose.</p>
+      <p class="later"><StatusPill status="Early access" /> A packaged GitHub Action, one summary comment and baselines come later. <a class="link-line" href="/contact/#early-access">Request early access</a></p>
     </section>
 
     {planned.map((layer) => (

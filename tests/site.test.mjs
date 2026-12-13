@@ -39,14 +39,33 @@ test('calls go to the given number, shown as text', () => {
 const layers = [['scan', 'v0.1.0'], ['verify', 'v0.1.0'], ['watch', 'Early access'], ['fleet', 'Early access'], ['prove', 'Early access']];
 const block = (html, attribute) => html.match(new RegExp(`<section[^>]*${attribute}[\\s\\S]*?</section>`))?.[0];
 
-test('every layer carries exactly its own status on /platform/', () => {
+// Pull request extras the scanner's plan does not ship at launch.
+const later = ['Packaged GitHub Action', 'One summary comment', 'Baselines'];
+
+test('every capability on /platform/ carries its layer status, except the three that come later', () => {
   for (const [id, status] of layers) {
     const section = block(pages.get('/platform/') ?? '', `id="${id}"`);
     assert.ok(section, `no section for ${id}`);
-    const labels = [...section.matchAll(/data-status="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(labels.length > 1, `${id}: capabilities are not labelled`);
-    assert.deepEqual([...new Set(labels)], [status], `${id} has mixed or wrong labels`);
+    const items = [...section.matchAll(/<li[\s\S]*?<\/li>/g)].map(([item]) => ({
+      name: textOf(item.match(/<h3[^>]*>([\s\S]*?)<span class="status-pill"/)[1]),
+      label: item.match(/data-status="([^"]+)"/)?.[1],
+    }));
+    assert.ok(items.length > 1, `${id}: capabilities are not labelled`);
+    for (const { name, label } of items) assert.equal(label, later.includes(name) ? 'Early access' : status, `${id}: ${name}`);
+    if (id !== 'verify') continue;
+    for (const name of [...later, 'CI workflow']) assert.ok(items.some((item) => item.name === name), `verify lacks ${name}`);
+    assert.match(textOf(section), /Request early access/, 'no way to ask for the later items');
   }
+});
+
+test('the homepage does not present the later pull request extras as part of v0.1.0', () => {
+  const verify = block(home, 'data-layer="verify"');
+  const planned = verify.match(/<p class="later"[\s\S]*?<\/p>/)?.[0];
+  assert.ok(planned, 'no line for what comes later');
+  assert.match(planned, /data-status="Early access"/);
+  assert.match(textOf(planned), /Request early access/);
+  assert.doesNotMatch(textOf(verify.replace(planned, '')), /summary comment|baseline|packaged/i);
+  assert.doesNotMatch(textOf(home), /A summary comment/);
 });
 
 test('planned layers show no working output and only ask for early access', () => {

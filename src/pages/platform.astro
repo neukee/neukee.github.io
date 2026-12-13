@@ -46,6 +46,9 @@ const statuses = Object.keys(STATUS_MEANING) as Status[];
           {layer.status === 'Early access'
             ? <a class="btn sm" href={interestLink(layer.id)}>Request early access</a>
             : <a class="btn sm ghost" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>}
+          {layer.status === 'v0.1.0' && layer.capabilities.some((capability) => capability.status === 'Early access') && (
+            <a class="link-line ml-4" href="/contact/#early-access">Request early access to the rest</a>
+          )}
         </p>
       </section>
     ))}
