@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusPill from '../components/StatusPill.astro';
+import { REPO } from '../data/contact';
+import { LAYERS, POSITIONING, STATUS_MEANING, interestLink, type Status } from '../data/platform';
+
+const description = 'The Neukee platform in five layers: scan, verify every pull request, watch continuously, fleet and teams, and prove behavior. Each capability is labelled v0.1.0 or early access.';
+const statuses = Object.keys(STATUS_MEANING) as Status[];
+---
+
+<BaseLayout title="Platform | Neukee" {description} canonicalPath="/platform/">
+  <section class="border-b border-rule bg-paper-2">
+    <div class="mx-auto max-w-5xl px-5 py-16 lg:px-8 lg:py-24">
+      <h1 class="max-w-3xl text-4xl sm:text-6xl">Five connected layers of upgrade evidence.</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">{POSITIONING} Each layer builds on the one below, and every capability says how far it has got.</p>
+      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+        {statuses.map((status) => (
+          <div class="card p-5">
+            <dt><StatusPill {status} /></dt>
+            <dd class="mt-3 text-sm leading-6 text-muted">{STATUS_MEANING[status]}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav class="mt-8 flex flex-wrap gap-2" aria-label="Platform layers">
+        {LAYERS.map((layer) => <a class="chip" href={`#${layer.id}`}>{layer.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="layers mx-auto max-w-5xl px-5 py-16 lg:px-8 lg:py-20">
+    {LAYERS.map((layer) => (
+      <section class="layer-block" id={layer.id} data-layer={layer.id} data-kind={layer.status}>
+        <h2 class="flex flex-wrap items-center gap-3 text-3xl">{layer.name} <StatusPill status={layer.status} /></h2>
+        <p class="mt-3 text-xl font-semibold">{layer.problem}</p>
+        <p class="mt-2 max-w-2xl leading-7 text-muted">{layer.summary}</p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {layer.capabilities.map((capability) => (
+            <li class={capability.status === 'v0.1.0' ? 'capability' : 'capability is-planned'}>
+              <h3 class="flex flex-wrap items-center justify-between gap-2 text-base">{capability.name} <StatusPill status={capability.status} /></h3>
+              <p class="mt-2 text-sm font-semibold leading-6 text-ink-2">{capability.problem}</p>
+              <p class="mt-1 text-sm leading-6 text-muted">{capability.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6">
+          {layer.status === 'Early access'
+            ? <a class="btn sm" href={interestLink(layer.id)}>Request early access</a>
+            : <a class="btn sm ghost" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>}
+        </p>
+      </section>
+    ))}
+  </div>
+
+  <section class="border-t border-rule bg-paper-2">
+    <div class="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-14 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <div><h2 class="text-2xl">Running upgrades across a team?</h2><p class="mt-2 max-w-xl text-muted">See what is planned for fleets, policy and audit evidence.</p></div>
+      <a class="btn" href="/teams/">Neukee for teams</a>
+    </div>
+  </section>
+</BaseLayout>

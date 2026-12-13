@@ -15,11 +15,11 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-emerald-300" href="#timeline">Support timeline</a>
-    <a class="block hover:text-emerald-300" href="#choose-target">Choose a target</a>
-    <a class="block hover:text-emerald-300" href="#checklist">Seven-point audit</a>
-    <a class="block hover:text-emerald-300" href="#rollout">Rollout plan</a>
-    <a class="block hover:text-emerald-300" href="#done">Definition of done</a>
+    <a class="block hover:text-ok" href="#timeline">Support timeline</a>
+    <a class="block hover:text-ok" href="#choose-target">Choose a target</a>
+    <a class="block hover:text-ok" href="#checklist">Seven-point audit</a>
+    <a class="block hover:text-ok" href="#rollout">Rollout plan</a>
+    <a class="block hover:text-ok" href="#done">Definition of done</a>
   </Fragment>
 
   <p>Node.js 22 is scheduled to reach end of life on April 30, 2027. End of life does not make an application stop running on that date. It changes the risk equation: the line no longer receives the normal stream of maintenance and security fixes, and future ecosystem releases increasingly target supported runtimes. Teams that wait until an urgent vulnerability or platform image removal forces an upgrade lose the chance to test carefully.</p>
@@ -86,5 +86,5 @@ FROM node:26-alpine</code></pre>
   <h2 id="done">A practical definition of done</h2>
   <p>Call the migration complete only when all production paths have an owner-approved target; the runtime declarations agree; native modules are built and exercised on the target platform; integration and smoke checks pass; and the canary has met its observation window. Also verify that the previous artifact can still be rolled back, that security scanning understands the new base image, and that operations documentation reflects the selected runtime.</p>
   <p>Finally, keep a record of what was not tested. If a third-party integration has no staging environment, state that limitation and add a compensating production monitor. If a rarely used route was not exercised, say so plainly. Honest uncertainty is more useful than a green badge whose scope nobody understands.</p>
-  <p>Neukee is an open-source, local-first scanner built to make that inventory easier to review. Version 0.1.0, planned for December 8, 2026, is built to flag Node.js versions that disagree across a repository, versions past end of life and dependencies that run install scripts. It cannot replace a canary or a service owner's judgment: use it to make the unknowns visible, then use your own deployment evidence to decide when the fleet is ready.</p>
+  <p><a href="/platform/">Neukee</a> is being built to make that inventory easier to review. Its open-source, local-first scanner, v0.1.0, is in development and is being built to flag Node.js versions that disagree across a repository, versions past end of life and dependencies that run install scripts. It cannot replace a canary or a service owner's judgment: once it is released, use it to make the unknowns visible, then use your own deployment evidence to decide when the fleet is ready.</p>
 </GuideLayout>

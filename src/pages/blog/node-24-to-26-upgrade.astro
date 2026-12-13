@@ -20,14 +20,14 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-29" modified="2026-11-29" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#when">When to move</a>
-    <a class="block hover:text-violet-200" href="#removed">Removed in 25 and 26</a>
-    <a class="block hover:text-violet-200" href="#corepack">Corepack</a>
-    <a class="block hover:text-violet-200" href="#globals">localStorage and other globals</a>
-    <a class="block hover:text-violet-200" href="#native">Native modules</a>
-    <a class="block hover:text-violet-200" href="#loaders">Loaders and flags</a>
-    <a class="block hover:text-violet-200" href="#unchanged">What doesn't change from 24</a>
-    <a class="block hover:text-violet-200" href="#checklist">Checklist</a>
+    <a class="block hover:text-accent" href="#when">When to move</a>
+    <a class="block hover:text-accent" href="#removed">Removed in 25 and 26</a>
+    <a class="block hover:text-accent" href="#corepack">Corepack</a>
+    <a class="block hover:text-accent" href="#globals">localStorage and other globals</a>
+    <a class="block hover:text-accent" href="#native">Native modules</a>
+    <a class="block hover:text-accent" href="#loaders">Loaders and flags</a>
+    <a class="block hover:text-accent" href="#unchanged">What doesn't change from 24</a>
+    <a class="block hover:text-accent" href="#checklist">Checklist</a>
   </Fragment>
 
   <p>If you already run Node.js 24, the move to 26 is shorter than the jump from 22, but it is not a version bump. It crosses two majors (25 and 26), and a few of the changes fail at install, start-up or load time rather than in a unit test. This note lists them, from the official changelogs and the Node.js 26 deprecation list.</p>
@@ -81,5 +81,5 @@ rg -n '"packageManager"' -g 'package.json'</code></pre>
   </ul>
 
   <h2 id="neukee">Where Neukee fits</h2>
-  <p>The step that most often goes wrong is the first one: changing every place that picks a version. Neukee is an open-source scanner, planned for December 8, 2026, that reads a repository without running it and reports the Node.js versions that disagree across version files, <code>engines</code> and the rest, versions below your target, and versions past end of life, each linked to its official source. Rules for the code-level changes above are planned after launch. <a href="https://github.com/neukee/neukee">Follow it on GitHub</a>.</p>
+  <p>The step that most often goes wrong is the first one: changing every place that picks a version. <a href="/platform/">Neukee v0.1.0</a>, now in development, is an open-source scanner being built to read a repository without running it and report the Node.js versions that disagree across version files, <code>engines</code> and the rest, versions below your target, and versions past end of life, each linked to its official source. Rules for the code-level changes above are planned, in early access. <a href="https://github.com/neukee/neukee">Follow it on GitHub</a>.</p>
 </GuideLayout>

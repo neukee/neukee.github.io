@@ -1,0 +1,70 @@
+---
+import { byId, interestLink } from '../../data/platform';
+import StatusPill from '../StatusPill.astro';
+import Sample from './Sample.astro';
+
+const { scan, verify } = byId;
+const planned = [byId.watch, byId.fleet, byId.prove];
+---
+
+<section class="sheet" id="how-it-works" data-sheet aria-label="The Neukee platform">
+  <div class="sheet-intro note" data-note data-view="findings" data-focus="all">
+    <h2>One platform, five connected layers.</h2>
+    <p class="lede">Each layer builds on the evidence of the one below. Two are being built for v0.1.0. Three are planned and open to early access.</p>
+    <div class="cta-row">
+      <a class="btn" href="/platform/">See the whole platform</a>
+      <a class="link-line" href="/guides/">Read the upgrade guides</a>
+    </div>
+  </div>
+
+  <div class="panel-wrap" id="ci-engine">
+    <Sample />
+  </div>
+
+  <div class="notes">
+    <section class="note" id="checks" data-layer="scan" data-note data-view="findings" data-focus="all" data-lead='[data-flow="runtime"]'>
+      <span class="pin" data-pin></span>
+      <h3><span class="hl">{scan.name}</span> <StatusPill status={scan.status} /></h3>
+      <p class="problem">{scan.problem}</p>
+      <p>{scan.summary} Runtime pins, the resolved lockfile and your source are read together, and each problem arrives as its own finding.</p>
+      <details>
+        <summary>Everything Scan covers</summary>
+        <ul>{scan.capabilities.map(({ name, detail }) => <li><b>{name}.</b> {detail}</li>)}</ul>
+      </details>
+    </section>
+
+    <article class="note is-sub" data-note data-view="code" data-focus="runtime" data-lead='[data-code="runtime"] .is-add'>
+      <h4>Down to the line, with the source</h4>
+      <p>Each finding names the rule, the file and line, the next step and the official page it comes from. Here the image is still on Node 20 while the pin says 24.</p>
+    </article>
+
+    <article class="note is-sub" data-note data-view="map" data-focus="all" data-lead='[data-map="runtime"]'>
+      <h4>What it reads</h4>
+      <p>Deploy, install and application files, on your machine or CI runner. Nothing is installed and nothing in your project is run.</p>
+    </article>
+
+    <section class="note" data-layer="verify" data-note data-view="verify" data-focus="all" data-lead='[data-gate]'>
+      <span class="pin" data-pin></span>
+      <h3><span class="hl">{verify.name}</span> <StatusPill status={verify.status} /></h3>
+      <p class="problem">{verify.problem}</p>
+      <p>{verify.summary} A GitHub Action, one summary comment updated in place, SARIF in code scanning, baselines, and the fail level you choose.</p>
+    </section>
+
+    {planned.map((layer) => (
+      <section class="note" id={layer.id === 'fleet' ? 'fleet-audit' : undefined} data-layer={layer.id} data-note data-view={layer.id} data-focus="all" data-lead={`[data-pane="${layer.id}"] li`}>
+        <span class="pin" data-pin></span>
+        <h3><span class="hl">{layer.name}</span> <StatusPill status={layer.status} /></h3>
+        <p class="problem">{layer.problem}</p>
+        <p>{layer.summary}</p>
+        <p><a class="link-line" href={interestLink(layer.id)}>Request early access</a></p>
+      </section>
+    ))}
+  </div>
+
+  <svg class="lead" data-lead-layer aria-hidden="true" focusable="false"><path></path><circle r="4.5"></circle></svg>
+</section>
+
+<script>
+  import '../../scripts/sheet';
+  import '../../scripts/threads';
+</script>

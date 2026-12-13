@@ -13,10 +13,10 @@ const sources = [
 
 <GuideLayout {title} {description} canonicalPath={path} published="2026-11-23" modified="2026-11-25" {sources}>
   <Fragment slot="toc">
-    <a class="block hover:text-violet-200" href="#one-service-many-versions">One service, many versions</a>
-    <a class="block hover:text-violet-200" href="#inventory">Build the inventory</a>
-    <a class="block hover:text-violet-200" href="#verify">Verify the deployed artifact</a>
-    <a class="block hover:text-violet-200" href="#migration">Make the migration testable</a>
+    <a class="block hover:text-accent" href="#one-service-many-versions">One service, many versions</a>
+    <a class="block hover:text-accent" href="#inventory">Build the inventory</a>
+    <a class="block hover:text-accent" href="#verify">Verify the deployed artifact</a>
+    <a class="block hover:text-accent" href="#migration">Make the migration testable</a>
   </Fragment>
   <p>Runtime configuration often looks tidy in the main repository. There is a version file, a package engine range, and a CI job that runs tests. Then production starts from a container tag, a serverless runtime setting, or a platform default that nobody included in the migration diff. The application was not really “on Node 22”; the team had several different answers to that question.</p>
   <p>This mismatch is operational, not merely cosmetic. A native addon may compile under one Node ABI and fail in another image. A modern TLS policy may behave differently in a different runtime build. A CI test can pass against a developer version while deployment rebuilds dependencies for a distinct libc or architecture.</p>

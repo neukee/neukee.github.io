@@ -15,6 +15,8 @@ Run the production checks and generate the static site in `dist/` with:
 npm run build
 ```
 
+After a build, `npm test` checks the output: the headline, the contact links, the sample labels and every internal link.
+
 The build runs Astro’s type and component checks, emits the site, and creates `dist/sitemap-index.xml`. `npm run preview` serves the production output locally.
 
 ## Deployment
