@@ -9,8 +9,8 @@ const labelTops = LANE_Y.map((y) => `top:${(y / VIEW.height) * 100}%`);
 <section class="hero">
   <div class="hero-copy">
     <p class="count"><b data-count>{FINDINGS.length}</b> <span data-unit>findings</span></p>
-    <h1>Evidence for every upgrade, <em>before it reaches production.</em></h1>
-    <p class="hero-sub">Repeatable, sourced, local-first evidence about what may break in a real Node.js or Next.js upgrade. Comparing behavior before and after is planned.</p>
+    <h1>Know what your upgrade breaks <em>before production does.</em></h1>
+    <p class="hero-sub">Neukee reads your runtime pins, lockfiles, deploy config and source, and shows every Node.js and Next.js change that will break this repository: the file and line, why it breaks, and the official source that proves it. On your machine and in CI. Your code never leaves either.</p>
     <div class="cta-row">
       <a class="btn" href="/contact/#early-access">Request early access</a>
       <a class="link-line" href={REPO} target="_blank" rel="noreferrer">Follow the v0.1.0 release</a>

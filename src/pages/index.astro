@@ -4,17 +4,21 @@ import Hero from '../components/home/Hero.astro';
 import Sheet from '../components/home/Sheet.astro';
 import After from '../components/home/After.astro';
 import Poster from '../components/home/Poster.astro';
+import Problem from '../components/home/Problem.astro';
+import Leaders from '../components/home/Leaders.astro';
 import '../styles/home.css';
 
-const description = 'Repeatable, sourced, local-first evidence about what may break in a Node.js or Next.js upgrade. Version 0.1.0 is in development; request early access to the platform.';
+const description = 'Know what your Node.js or Next.js upgrade breaks before production does: file, line, reason and official source, locally and in CI. In development; early access open.';
 ---
 
-<BaseLayout title="Neukee — Evidence for every upgrade, before it reaches production" {description} canonicalPath="/">
+<BaseLayout title="Neukee: know what your Node.js and Next.js upgrade breaks" {description} canonicalPath="/">
   <div class="loom" data-loom>
     <svg class="strands" data-strands aria-hidden="true" focusable="false"><path class="tone-runtime"></path><path class="tone-lockfile"></path><path class="tone-framework"></path></svg>
     <Hero />
     <Sheet />
   </div>
+  <Problem />
   <After />
+  <Leaders />
   <Poster />
 </BaseLayout>
