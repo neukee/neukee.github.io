@@ -236,3 +236,11 @@ html:not(.js) .view + .view { border-top: 1px solid var(--rule); }
   .rail button { padding: 0 6px; font-size: .74rem; }
   .poster { margin-inline: 12px; }
 }
+
+/* Problem and leaders bands (landing conversion). */
+.leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.leaders h3 .status-pill { margin-left: 6px; vertical-align: middle; }
+#leaders .cta-row { margin-top: 28px; }
+.eol-countdown { margin: 4px 0 10px; font: 600 1.6rem/1.2 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.eol-countdown span { font: 500 .85rem var(--f-mono); color: var(--muted); }
+@media (max-width: 720px) { .leaders { grid-template-columns: minmax(0, 1fr); } }

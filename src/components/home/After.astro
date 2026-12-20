@@ -4,6 +4,9 @@ import { REPO } from '../../data/contact';
 import { COMPLEMENTS, GUARANTEES, NOT_NEUKEE, QUALITY_GATE } from '../../data/platform';
 import StatusPill from '../StatusPill.astro';
 
+// Computed at build time, refreshed in the browser so a stale build never shows the wrong count.
+const eolDays = Math.max(0, Math.ceil((Date.UTC(2027, 3, 30) - Date.now()) / 86_400_000));
+
 const steps = [
   ['Read', 'Your repository', 'Runtime declarations, lockfiles, source and config, read as data where they already are.'],
   ['Match', 'The rule catalog', 'Each rule comes from an official release note or migration guide.'],
@@ -22,6 +25,7 @@ const steps = [
     </article>
     <article>
       <h3>Node.js 22 ends on April 30, 2027</h3>
+      <p class="eol-countdown" data-eol="2027-04-30"><b data-eol-days>{eolDays}</b> <span>days left</span></p>
       <p>After that date the release line gets no more updates, security patches included.</p>
       <a class="link-line" href="https://github.com/nodejs/release" target="_blank" rel="noreferrer">Node.js release schedule</a>
     </article>
@@ -66,3 +70,8 @@ const steps = [
   </dl>
   <p class="band-lede">{COMPLEMENTS}</p>
 </section>
+
+<script>
+  const days = document.querySelector<HTMLElement>('[data-eol-days]');
+  if (days) days.textContent = String(Math.max(0, Math.ceil((Date.UTC(2027, 3, 30) - Date.now()) / 86_400_000)));
+</script>

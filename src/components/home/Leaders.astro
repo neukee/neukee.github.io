@@ -1,0 +1,24 @@
+---
+import StatusPill from '../StatusPill.astro';
+// Written for the person who signs off on an upgrade. Only v0.1.0 items are described as part of the first release.
+const points = [
+  { title: 'Know the risk before the deadline, not after the incident', body: 'Every finding comes with the file, the reason, the fix and its official source, so the work can be estimated and assigned instead of discovered in production.', status: 'v0.1.0' as const },
+  { title: 'A gate on every pull request', body: 'The same check runs in CI on every pull request, with a fail level your team chooses and baselines so only new problems block a merge.', status: 'v0.1.0' as const },
+  { title: 'One readiness view across every repository', body: 'Which services are ready for Node.js 26, which are blocked, and by what. Organization policy and audit evidence you can hand to security and leadership.', status: 'Early access' as const },
+  { title: 'Proof the upgrade changed nothing it shouldn’t', body: 'Your own test suite run on the old and new versions, with every difference classified. Your code and tests stay on your infrastructure.', status: 'Early access' as const },
+];
+---
+
+<section class="band" id="leaders">
+  <h2><span class="hl">One answer to “are we ready to upgrade?”</span></h2>
+  <p class="band-lede">For engineering leaders and platform teams who own the deadline. Early-access teams shape what gets built first.</p>
+  <div class="reasons leaders">
+    {points.map(({ title, body, status }) => (
+      <article>
+        <h3>{title} <StatusPill status={status} /></h3>
+        <p>{body}</p>
+      </article>
+    ))}
+  </div>
+  <p class="cta-row"><a class="btn" href="/contact/#early-access">Request early access for your team</a><a class="link-line" href="/teams/">Neukee for teams</a></p>
+</section>
